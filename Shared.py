@@ -3,22 +3,33 @@ import discord
 from discord.ext import commands
 
 # Python Libraries
-from datetime import datetime
-import json
+from functools import partial as _partial
 import pymysql
-import requests
 import traceback
-from urllib.parse import urlparse
 
 # Local Includes
 import sys
 from pathlib import Path
 
-_CONFIG_ROOT = Path("/home/jeremy/oth-shared")
-if str(_CONFIG_ROOT) not in sys.path:
-    sys.path.insert(0, str(_CONFIG_ROOT))
-import Config
+_PROJECTS_ROOT = Path("/home/jeremy")
+if str(_PROJECTS_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECTS_ROOT))
+from oth_shared import Config
 config = Config.config
+from oth_shared.shared import (
+    LoadJsonFile as _load_json_file,
+    WriteJsonFile as _write_json_file,
+    connect_to_database,
+    flush_telemetry,
+    get_leagues_from_database as _get_leagues_from_database,
+    get_owner_for_team as _get_owner_for_team,
+    get_user_matchup_from_database as _get_user_matchup_from_database,
+    log_api_usage_telemetry,
+    make_api_call,
+)
+
+LoadJsonFile = _partial(_load_json_file, root=Config.config["discordbot_srcroot"])
+WriteJsonFile = _partial(_write_json_file, root=Config.config["discordbot_srcroot"])
 
 #region Emoji mappings
 
@@ -187,15 +198,6 @@ class WesCog(commands.Cog):
         except:
             self.log.error(error)
 
-# Custom exception for a failure to fetch a link
-class LinkError(discord.ext.commands.CommandError):
-    def __init__(self, url):
-        self.message = f"Could not open url {url}."
-
-class DataFileNotFound(discord.ext.commands.CommandError):
-    def __init(self, file):
-        self.message = f"Could not find file {file}."
-
 # Custom exception for an invalid fleaflicker username
 class UserNotFound(discord.ext.commands.CommandError):
     def __init__(self, user):
@@ -208,112 +210,15 @@ class MultipleMatchupsFound(discord.ext.commands.CommandError):
 
 #region Database helper functions
 
-DB = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"], cursorclass=pymysql.cursors.DictCursor)
+DB = connect_to_database(cursorclass=pymysql.cursors.DictCursor)
 DB.autocommit(True)
+get_leagues_from_database = _partial(_get_leagues_from_database, DB)
+get_owner_for_team = _partial(_get_owner_for_team, DB)
 
-# Grabs the list of OTH leagues for the given year
-# from the SQL database
-def get_leagues_from_database(year, tier=None):
-    cursor = DB.cursor()
-    query = "SELECT id, name, tier from Leagues where year=%s"
-    params = [year]
-    if tier is not None:
-        query += " and tier=%s"
-        params.append(tier)
-    cursor.execute(query, tuple(params))
-    leagues = cursor.fetchall()
-    cursor.close()
-
-    return leagues
-
-# Grabs the current score and opponent's current score for the given username
 def get_user_matchup_from_database(user):
     DB.ping(reconnect=True)
-    cursor = DB.cursor()
+    return _get_user_matchup_from_database(DB, user, Config.config["year"])
 
-    year = Config.config["year"]
-
-    query = """
-        SELECT l.name as league_name, l.tier as tier, me_u.FFname as name, me.currentWeekPF as PF, opp_u.FFname as opp_name, opp.currentWeekPF as opp_PF,
-            me.leagueID as league_id, me.matchupID as matchup_id, me.wins as wins, me.losses as losses, opp.wins as opp_wins, opp.losses as opp_losses, me.year as year,
-            (select count(1) FROM Teams t where t.currentWeekPF > me.currentWeekPF and t.year=%s)+1 as ranking,
-            (select count(1) FROM Teams t where t.currentWeekPF > opp.currentWeekPF and t.year=%s)+1 as opp_ranking
-            FROM Teams AS me
-            LEFT JOIN Teams AS opp ON (me.CurrOpp=opp.teamID AND me.year=opp.year)
-            INNER JOIN Users AS me_u ON me.ownerID=me_u.FFid
-            LEFT JOIN Users AS opp_u ON opp.ownerID=opp_u.FFid
-            INNER JOIN Leagues AS l ON (me.leagueID=l.id AND me.year=l.year)
-            WHERE LOWER(me_u.FFname)=%s AND l.year=%s
-    """
-    params = [year, year, user, year]
-    
-    cursor.execute(query, tuple(params))
-
-    matchup = cursor.fetchall()
-    cursor.close()
-
-    return matchup
-
-def bucket_time(minutes):
-    dt = datetime.now()
-    bucket_minute = (dt.minute // minutes) * minutes
-    return dt.replace(minute=bucket_minute, second=0, microsecond=0)
-
-telemetry = {}
-def log_api_usage_telemetry(site):
-    if site not in telemetry:
-        telemetry[site] = {}
-
-    bucket = bucket_time(minutes=1).strftime("%Y-%m-%d %H:%M:%S")
-    if bucket not in telemetry[site]:
-        telemetry[site][bucket] = 0
-
-    telemetry[site][bucket] += 1
-
-def flush_telemetry():
-    global telemetry
-    DB = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"], cursorclass=pymysql.cursors.DictCursor)
-    cursor = DB.cursor()
-
-    query = "INSERT INTO ApiUsageTelemetry (time_bucket, site, count) VALUES (%s, %s, %s) ON DUPLICATE KEY UPDATE count = count + VALUES(count)"
-
-    for site, buckets in telemetry.items():
-        for bucket, count in buckets.items():
-            cursor.execute(query, (bucket, site, count))
-
-    DB.commit()
-    cursor.close()
-    DB.close()
-
-    telemetry = {}
-
-headers={
-    "Cache-Control": "must-revalidate, max-age=0",
-    "Pragma": "no-cache",
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json",
-}
-def make_api_call(link, log=None):
-    # Log telemetry to ensure I'm not overusing APIs
-    if "://" not in link:
-        link = "https://" + link
-    site = urlparse(link).netloc.replace("www.", "")
-    log_api_usage_telemetry(site)
-
-    try:
-        with requests.get(link, headers=headers) as response:
-            if response.status_code != 200:
-                if log:
-                    log.error(f"API call to {link} returned status code {response.status_code}.")
-                return None
-            try:
-                data = response.json()
-            except Exception as e:
-                data = None
-    except Exception as e:
-        raise LinkError(str(e) + "\n"+ str(e.__cause__))
-
-    return data
 
 #endregion
 #region Server helper functions
@@ -373,23 +278,6 @@ def get_roles_from_ids(bot):
 channels_datafile = "data/channels.json"
 memes_datafile = "data/memes.json"
 messages_datafile = "data/messages.json"
-
-def WriteJsonFile(file, data):
-    try:
-        with open(f"{Config.config['discordbot_srcroot']}/{file}", "w") as f:
-            json.dump(data, f, indent=4)
-    except:
-        raise DataFileNotFound(file)
-    
-def LoadJsonFile(file):
-    try:
-        with open(f"{Config.config['discordbot_srcroot']}/{file}", "r") as f:
-            try:
-                return json.load(f)
-            except:
-                return {}
-    except:
-        raise DataFileNotFound(file)
 
 #endregion
 #region AppCommand Checks

@@ -48,8 +48,8 @@ class Scoreboard(WesCog):
 
         try:
             for id, tourney_type in Config.config["active_iihf_tourneys"].items():
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}", self.log)
-                if root == None:
+                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
+                if not root:
                     return
 
                 for game in root:
@@ -84,8 +84,8 @@ class Scoreboard(WesCog):
                     start_string = parse_iihf_start(game, " U20" if tourney_type.lower() == "wjc" else "")
                     await self.post_embed(breadcrumbs, "start", start_string)
 
-                    play_by_play = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestState/{game_id}", self.log)
-                    if play_by_play == None:
+                    play_by_play = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestState/{game_id}")
+                    if not play_by_play:
                         return
 
                     for period in play_by_play["Periods"]:
@@ -112,8 +112,6 @@ class Scoreboard(WesCog):
         tb = traceback.extract_tb(error.__traceback__)
         filename, lineno, _func, _text = tb[-1]
         self.log.error(f"Error in scores_loop at {filename}:{lineno} — {type(error).__name__}: {error}")
-        if type(error).__name__ == "LinkError":
-            self.scores_loop.restart()
 
 #endregion
 #region Date/Today Functions
@@ -129,8 +127,8 @@ class Scoreboard(WesCog):
     # from the NHL.com api.
     async def get_games_for_today(self):
         # Get the week scoreboard and today's date
-        root = make_api_call(f"https://api-web.nhle.com/v1/scoreboard/now", self.log)
-        if root == None:
+        root = make_api_call(f"https://api-web.nhle.com/v1/scoreboard/now")
+        if not root:
             self.cooldown = 4 # Skip 4 cycles (2 mins) as cooldown
             return []
 
@@ -361,8 +359,8 @@ class Scoreboard(WesCog):
         if state not in ["LIVE", "CRIT", "OVER", "FINAL", "OFF"]:
             return
 
-        play_by_play = make_api_call(f"https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play", self.log)
-        if play_by_play == None:
+        play_by_play = make_api_call(f"https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play")
+        if not play_by_play:
             return
 
         away, away_emoji, home, home_emoji = get_teams_from_json(play_by_play)
@@ -548,9 +546,7 @@ class Scoreboard(WesCog):
     async def playoffs(self, interaction: discord.Interaction):
         try:
             year = Config.config["year"]
-            playoffs = make_api_call(f"https://api-web.nhle.com/v1/playoff-series/carousel/{year}{int(year)+1}/", self.log)
-            if playoffs == None:
-                return
+            playoffs = make_api_call(f"https://api-web.nhle.com/v1/playoff-series/carousel/{year}{int(year)+1}/")
 
             if not playoffs or not playoffs["rounds"]:
                 await interaction.response.send_message(f"No playoffs found for {year}-{year+1}")
@@ -602,8 +598,8 @@ class Scoreboard(WesCog):
         try:
             for id, tourney_type in Config.config["active_iihf_tourneys"].items():
                 is_first_of_type = True
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}", self.log)
-                if root == None:
+                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
+                if not root:
                     return
 
                 for game in root:
@@ -652,8 +648,8 @@ class Scoreboard(WesCog):
                     break
 
             for id, tourney_type in Config.config["active_iihf_tourneys"].items():
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}", self.log)
-                if root == None:
+                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
+                if not root:
                     return
 
                 for game in root:

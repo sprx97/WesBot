@@ -227,7 +227,7 @@ class OTH_Registration(WesCog):
 
         unjoined_by_league = {}
         for league in leagues:
-            standings = make_api_call(f"https://www.fleaflicker.com/api/FetchLeagueStandings?sport=NHL&league_id={league['id']}&season={year}", self.log)
+            standings = make_api_call(f"https://www.fleaflicker.com/api/FetchLeagueStandings?sport=NHL&league_id={league['id']}&season={year}")
             joined_owner_ids = get_joined_owner_ids(standings)
             league_key = league["name"].strip().casefold()
             unjoined_by_league[league_key] = get_unjoined_managers(assignments[league_key], joined_owner_ids)
