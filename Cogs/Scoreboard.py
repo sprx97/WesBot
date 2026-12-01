@@ -600,7 +600,7 @@ class Scoreboard(WesCog):
                 is_first_of_type = True
                 root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
                 if not root:
-                    return
+                    continue
 
                 for game in root:
                     game_dt_utc = datetime.strptime(f"{game['GameDateTimeUTC']} +0000", "%Y-%m-%dT%H:%M:%SZ %z")
