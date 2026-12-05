@@ -12,7 +12,7 @@ from discord.app_commands import Choice
 
 # Local Includes
 from Shared import *
-from oth_shared.shared import SPRX_USER_ID
+from oth_shared.notify_owner import SPRX_USER_ID
 from Cogs.LeagueInvite_Helper import format_league_invite_report, get_joined_owner_ids, get_league_invite_url, get_unjoined_managers, parse_league_assignments
 
 class OTH_Registration(WesCog):

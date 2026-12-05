@@ -76,7 +76,8 @@ class Memes(WesCog):
             self.use_count[meme.value] = 0
         self.use_count[meme.value] += 1
         async with self.memes_lock:
-            WriteJsonFile(memes_datafile, self.use_count)
+            sorted_use_count = dict(sorted(self.use_count.items(), key=lambda item: item[1], reverse=True))
+            WriteJsonFile(memes_datafile, sorted_use_count)
 
         if meme.value == "fplanks":
             await interaction.channel.send(file=discord.File("Cogs/assets/fplanks.mp4"))
