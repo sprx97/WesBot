@@ -5,14 +5,13 @@ from discord import app_commands
 
 # Python Libraries
 import asyncio
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from functools import reduce
 from zoneinfo import ZoneInfo
 
 # Local Includes
 from Shared import *
 from Cogs.Scoreboard_Helper import *
-from Cogs.Scoreboard_IIHF import *
 
 class Scoreboard(WesCog):
     def __init__(self, bot):
@@ -45,57 +44,6 @@ class Scoreboard(WesCog):
         games = await self.get_games_for_today()
         for game in games:
             await self.parse_game(game)
-
-        try:
-            for id, tourney_type in Config.config["active_iihf_tourneys"].items():
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
-                if not root:
-                    return
-
-                for game in root:
-                    # Skip upcoming games
-                    if game["Status"] == "UPCOMING":
-                        continue
-
-                    game_id = game["GameId"]
-                    away = game["GuestTeam"]["TeamCode"]
-                    home = game["HomeTeam"]["TeamCode"]
-                    away_emoji = get_emoji(away)
-                    home_emoji = get_emoji(home)
-                    if tourney_type.lower() == "wjc":
-                        away += " U20"
-                        home += " U20"
-                    elif tourney_type.lower() == "og-w":
-                        away += " W"
-                        home += " W"
-
-                    # Add iihf game to messages if it doesn't exist
-                    if "iihf" not in self.messages:
-                            self.messages["iihf"] = {}
-                    if game_id not in self.messages["iihf"]:
-                        self.messages["iihf"][game_id] = {"homeTeam": f"{home}", "awayTeam": f"{away}", "events": {}}
-
-                    breadcrumbs = ["iihf", game_id, "events"]
-
-                    if game["Status"] == "FINAL" or game["Status"] == "F(OT)" or game["Status"] == "F(SO)":
-                        end_string = parse_iihf_final(game, " U20" if tourney_type.lower() == "wjc" else "")
-                        await self.post_embed(breadcrumbs, "end", end_string)
-
-                    start_string = parse_iihf_start(game, " U20" if tourney_type.lower() == "wjc" else "")
-                    await self.post_embed(breadcrumbs, "start", start_string)
-
-                    play_by_play = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestState/{game_id}")
-                    if not play_by_play:
-                        return
-
-                    for period in play_by_play["Periods"]:
-                        for goal in period["ScoringActions"]:
-                            goal_string = parse_iihf_goal(goal, " U20" if tourney_type.lower() == "wjc" else "")
-                            score_string = f"{away_emoji} {away} {goal['NewScore']['Away']} - {goal['NewScore']['Home']} {home} {home_emoji}"
-                            await self.post_embed(breadcrumbs, goal["Id"], goal_string, None, score_string)
-
-        except Exception as e:
-            self.log.error(f"Error in IIHF Scoreboard parsing: {e}.")
 
         flush_telemetry()
 
@@ -595,28 +543,6 @@ class Scoreboard(WesCog):
             await interaction.response.send_message(f"Error in NHL scores for `/scoreboard` function: {e}")
             return
 
-        try:
-            for id, tourney_type in Config.config["active_iihf_tourneys"].items():
-                is_first_of_type = True
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
-                if not root:
-                    continue
-
-                for game in root:
-                    game_dt_utc = datetime.strptime(f"{game['GameDateTimeUTC']} +0000", "%Y-%m-%dT%H:%M:%SZ %z")
-                    game_dt_est = game_dt_utc - timedelta(hours=5)
-                    date_dt = datetime.strptime(self.messages['date'], "%Y-%m-%d").date()
-
-                    if game_dt_est.date() == date_dt:
-                        if is_first_of_type:
-                            msg += "\n"
-                            is_first_of_type = False
-                        suffix = " U20" if tourney_type.lower() == "wjc" else " W" if tourney_type.lower() == "og-w" else ""
-                        msg += get_iihf_score_string(game, suffix) + "\n"
-        except Exception as e:
-            await interaction.response.send_message(f"Error in IIHF scores for `/scoreboard` function: {e}")
-            return
-
         if msg == "":
             msg = "No games found for today."
 
@@ -646,20 +572,6 @@ class Scoreboard(WesCog):
                     msg = self.get_score_string(game)
                     link = get_recap_link(str(game["id"]))
                     break
-
-            for id, tourney_type in Config.config["active_iihf_tourneys"].items():
-                root = make_api_call(f"https://realtime.iihf.com/gamestate/GetLatestScoresState/{id}")
-                if not root:
-                    return
-
-                for game in root:
-                    if game["GuestTeam"]["TeamCode"] == team or game["HomeTeam"]["TeamCode"] == team:
-                        found = True
-                        msg = get_iihf_score_string(game, " U20" if tourney_type.lower() == "wjc" else "")
-                        link = None
-                        if tourney_type.lower() == "wjc":
-                            team += " U20"
-                        break
 
             # If the team doesn't play today, return
             if not found:
