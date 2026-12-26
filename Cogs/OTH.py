@@ -8,6 +8,7 @@ from discord import app_commands
 
 # Local Includes
 from Shared import *
+from oth_shared.shared import get_week_vars
 
 class OTH(WesCog):
     def __init__(self, bot):
@@ -212,9 +213,12 @@ class OTH(WesCog):
                         if matchup["match_type"] == "bye":
                             description = f"{manager_name} has a bye this round."
                         else:
-                            weeks = [active_round["first_week"]]
-                            if active_round["second_week"] is not None:
-                                weeks.append(active_round["second_week"])
+                            current_year, current_week = get_week_vars()
+                            include_previous_week = (
+                                active_round["second_week"] is not None
+                                and current_year == year
+                                and current_week == active_round["second_week"]
+                            )
                             cursor.execute(
                                 """
                                 SELECT teamID AS team_id, leagueID AS league_id, matchupID AS matchup_id,
@@ -228,7 +232,7 @@ class OTH(WesCog):
                             team_data = {row["team_id"]: row for row in score_rows}
                             scores = {
                                 row["team_id"]: float(row["currentWeekPF"] or 0)
-                                + (float(row["prevWeekPF"] or 0) if active_round["second_week"] is not None else 0)
+                                + (float(row["prevWeekPF"] or 0) if include_previous_week else 0)
                                 for row in score_rows
                             }
                             team_one_score = scores.get(matchup["team_one_id"], 0)
