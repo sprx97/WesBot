@@ -3,16 +3,21 @@
 
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
 import requests
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from Cogs.Scoreboard_Formatting import format_final_title, format_goal_title, format_score_line, format_start_title
 
 BASE_URL = "https://game-center-api.iihf.com/game-center"
 TOURNAMENTS_FILE = Path(__file__).with_name("tournaments.json")
 MESSAGES_FILE = Path(__file__).with_name("messages.json")
-WEBHOOK_URL = os.environ.get("OTH_TECH_WEBHOOK_URL")
 POLL_SECONDS = int(os.environ.get("IIHF_POLL_SECONDS", "30"))
 ROSTER_CACHE = {}
 
@@ -21,7 +26,7 @@ EMOJIS = {
     "USA": ":flag_us:", "CZE": ":flag_cz:", "SVK": ":flag_sk:",
     "GER": ":flag_de:", "LAT": ":flag_lv:", "SUI": ":flag_ch:",
     "DEN": ":flag_dk:", "ITA": ":flag_it:", "FRA": ":flag_fr:",
-    "JPN": ":flag_jp:", "goal": "<a:goalsiren:1354137595424014470>",
+    "JPN": ":flag_jp:", "NOR": ":flag_no:", "goal": "<a:goalsiren:1354137595424014470>",
 }
 
 def load_json(path, default):
@@ -149,14 +154,16 @@ def event_content(event, game, rosters, kind):
     away_code, away, _ = team_info(game, "GuestTeam")
     home_code, home, _ = team_info(game, "HomeTeam")
     away_score, home_score = game_score(game)
-    score_line = f"{away} **{away_score} - {home_score}** {home}"
+    score_line = format_score_line(away, away_score, home_score, home)
 
     if kind == "start":
-        return {"title": f"{away} at {home} Starting.", "description": None, "fields": [], "url": None}
+        return {"title": format_start_title(away, home), "description": None, "fields": [], "url": None}
     if kind == "end":
         modifier = str(get_any(event, "periodType", "PeriodType", "gameResult", "GameResult", default=""))
         modifier = f" ({modifier})" if modifier and modifier.upper() not in {"REG", "REGULATION", "FINAL"} else ""
-        return {"title": f"Final{modifier}: {EMOJIS.get(away_code, ':hockey:')} {away_code} U20 {away_score} - {home_score} {home_code} U20 {EMOJIS.get(home_code, ':hockey:')}", "description": None, "fields": [], "url": None}
+        away_label = f"{EMOJIS.get(away_code, ':hockey:')} {away_code} U20"
+        home_label = f"{home_code} U20 {EMOJIS.get(home_code, ':hockey:')}"
+        return {"title": format_final_title(away_label, away_score, home_score, home_label, modifier), "description": None, "fields": [], "url": None}
 
     scorer = event_player(event, rosters, "scorerId", "ScorerId", "scoringPlayerId", "ScoringPlayerId", "scorer", "Scorer") or "UNKNOWN PLAYER"
     team = team_code(get_any(event, "team", "Team", "teamCode", "TeamCode", "executedByShortTeamName", "ExecutedByShortTeamName", default=""))
@@ -164,33 +171,34 @@ def event_content(event, game, rosters, kind):
         team = str(get_any(event, "scoringTeam", "ScoringTeam", default=away_code)).upper()
     strength = get_any(event, "situation", "Situation", "situationType", "SituationType", default="")
     strength_text = f" ({strength})" if strength else ""
-    title = f"{EMOJIS['goal']} GOAL{strength_text} {EMOJIS.get(team, ':hockey:')} {team} U20 {event_clock(event)} {event_period(event)}: {scorer}"
+    prefix = f"{EMOJIS['goal']} GOAL"
+    team_label = f"{EMOJIS.get(team, ':hockey:')} {team} U20"
     assists = []
     for keys in (("assist1Id", "Assist1Id", "assistant1Id", "Assistant1Id", "assist1", "Assistant1"), ("assist2Id", "Assist2Id", "assistant2Id", "Assistant2Id", "assist2", "Assistant2")):
         name = event_player(event, rosters, *keys)
         if name:
             assists.append(name)
-    title += f" assists: {', '.join(assists)}" if assists else " unassisted"
+    title = format_goal_title(prefix, strength_text, team_label, event_clock(event), event_period(event), scorer, assists=assists, unassisted=not assists)
     return {"title": title, "description": score_line, "fields": [], "url": None}
 
-def send_or_edit(messages, key, content):
+def send_or_edit(messages, key, content, webhook_url):
     stored = messages.get(key)
     if stored and stored.get("content") == content:
         return
-    if not WEBHOOK_URL:
-        raise RuntimeError("Set OTH_TECH_WEBHOOK_URL to the OTH #oth-tech webhook URL before running.")
+    if not webhook_url:
+        raise RuntimeError(f"Add the URL for webhook destination '{key.split(':')[1]}' in tournaments.json.")
 
     if stored and stored.get("message_id"):
-        url = f"{WEBHOOK_URL.rstrip('/')}/messages/{stored['message_id']}"
+        url = f"{webhook_url.rstrip('/')}/messages/{stored['message_id']}"
         response = requests.patch(url, json={"embeds": [content]}, timeout=20)
     else:
-        response = requests.post(WEBHOOK_URL, params={"wait": "true"}, json={"embeds": [content]}, timeout=20)
+        response = requests.post(webhook_url, params={"wait": "true"}, json={"embeds": [content]}, timeout=20)
     response.raise_for_status()
     result = response.json()
     messages[key] = {"message_id": str(result.get("id", stored.get("message_id") if stored else "")), "content": content}
     save_messages(messages)
 
-def process_tournament(tournament_id, messages):
+def process_tournament(tournament_id, webhook_names, webhooks, messages):
     tournament = api_get(f"/tournaments/{tournament_id}")
     games = as_list(tournament)
     if not games and isinstance(tournament, dict):
@@ -224,18 +232,30 @@ def process_tournament(tournament_id, messages):
             kind = event_kind(event)
             if kind not in {"start", "goal", "end"}:
                 continue
-            key = f"{tournament_id}:{game_key}:{event_id(event, index)}"
-            send_or_edit(messages, key, event_content(event, game, rosters, kind))
+            content = event_content(event, game, rosters, kind)
+            for webhook_name in webhook_names:
+                if webhook_name not in webhooks:
+                    raise ValueError(f"Webhook '{webhook_name}' is missing from tournaments.json.")
+                key = f"{tournament_id}:{webhook_name}:{game_key}:{event_id(event, index)}"
+                send_or_edit(messages, key, content, webhooks[webhook_name])
 
 def main():
-    tournament_ids = load_json(TOURNAMENTS_FILE, [])
-    if isinstance(tournament_ids, dict):
-        tournament_ids = tournament_ids.get("tournament_ids", [])
+    config = load_json(TOURNAMENTS_FILE, {})
+    tournaments = config.get("tournaments", [])
+    webhooks = config.get("webhooks", {})
+    for tournament in tournaments:
+        for webhook_name in tournament.get("webhooks", []):
+            if webhook_name not in webhooks:
+                raise ValueError(f"Webhook '{webhook_name}' is missing from tournaments.json.")
+            if not webhooks[webhook_name]:
+                raise ValueError(f"Add the URL for webhook '{webhook_name}' in tournaments.json.")
     messages = load_json(MESSAGES_FILE, {})
     while True:
-        for tournament_id in tournament_ids:
+        for tournament in tournaments:
+            tournament_id = tournament["id"]
+            webhook_names = tournament.get("webhooks", [])
             try:
-                process_tournament(tournament_id, messages)
+                process_tournament(tournament_id, webhook_names, webhooks, messages)
             except requests.RequestException as error:
                 print(f"Tournament {tournament_id} request failed: {error}")
         time.sleep(POLL_SECONDS)

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 # Local Includes
 from Shared import *
 from Cogs.Scoreboard_Helper import *
+from Cogs.Scoreboard_Formatting import format_final_title, format_goal_title, format_score_line, format_start_title
 
 class Scoreboard(WesCog):
     def __init__(self, bot):
@@ -132,22 +133,17 @@ class Scoreboard(WesCog):
 
         # Get the scorer and assists
         scorer = get_player_name_from_id(event["details"]["scoringPlayerId"], play_by_play["rosterSpots"])
-        scorer += f" ({event['details']['scoringPlayerTotal']}"
+        scorer += f" ({event['details']['scoringPlayerTotal']})"
 
-        scorer += ")"
-        scorer += f"{shot_type}"
-
-        goal_str = f"{get_emoji('goal')} GOAL{strength}{team} {time} {period_ord}: {scorer}"
+        assists = []
         if "assist1PlayerId" in event["details"]:
-            goal_str += f" assists: {get_player_name_from_id(event['details']['assist1PlayerId'], play_by_play['rosterSpots'])} ({event['details']['assist1PlayerTotal']})"
-
+            assists.append(f"{get_player_name_from_id(event['details']['assist1PlayerId'], play_by_play['rosterSpots'])} ({event['details']['assist1PlayerTotal']})")
             # We'll only have an assist2 if we had an assist1
             if "assist2PlayerId" in event["details"]:
-                goal_str += f", {get_player_name_from_id(event['details']['assist2PlayerId'], play_by_play['rosterSpots'])} ({event['details']['assist2PlayerTotal']})"
-        else:
-            goal_str += " unassisted"
+                assists.append(f"{get_player_name_from_id(event['details']['assist2PlayerId'], play_by_play['rosterSpots'])} ({event['details']['assist2PlayerTotal']})")
 
-        score_str = f"{away_emoji} {away} **{event['details']['awayScore']} - {event['details']['homeScore']}** {home} {home_emoji}"
+        goal_str = format_goal_title(f"{get_emoji('goal')} GOAL", strength, team, time, period_ord, scorer, shot_type, assists, not assists)
+        score_str = format_score_line(f"{away_emoji} {away}", event['details']['awayScore'], event['details']['homeScore'], f"{home} {home_emoji}")
 
         try:
             highlight = f"{MEDIA_LINK_BASE}{event['details']['highlightClip']}"
@@ -223,7 +219,7 @@ class Scoreboard(WesCog):
         away_score = play_by_play["awayTeam"]["score"]
         home_score = play_by_play["homeTeam"]["score"]
 
-        end_string = f"Final{modifier}: {away_emoji} {away} {away_score} - {home_score} {home} {home_emoji}"
+        end_string = format_final_title(f"{away_emoji} {away}", away_score, home_score, f"{home} {home_emoji}", modifier)
 
         return end_string
 
@@ -331,7 +327,7 @@ class Scoreboard(WesCog):
 
                 # Game Starting Message
                 if event["typeDescKey"] == "period-start" and event["periodDescriptor"]["number"] == 1:
-                    start_string = f"{away_emoji} {away} at {home_emoji} {home} Starting."
+                    start_string = format_start_title(f"{away_emoji} {away}", f"{home_emoji} {home}")
                     await self.post_embed(breadcrumbs, event_id, start_string)
 
                 # Goal Message
