@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Post IIHF tournament game starts, goals, and finals to the OTH tech webhook."""
 
+import argparse
 import json
-import os
 import sys
-import time
 from pathlib import Path
 
 import requests
@@ -18,7 +17,6 @@ from Cogs.Scoreboard_Formatting import format_final_title, format_goal_title, fo
 BASE_URL = "https://game-center-api.iihf.com/game-center"
 TOURNAMENTS_FILE = Path(__file__).with_name("tournaments.json")
 MESSAGES_FILE = Path(__file__).with_name("messages.json")
-POLL_SECONDS = int(os.environ.get("IIHF_POLL_SECONDS", "30"))
 ROSTER_CACHE = {}
 
 EMOJIS = {
@@ -74,7 +72,7 @@ def team_code(team):
     return str(team or "???").upper()
 
 def team_info(game, side):
-    aliases = ("GuestTeam", "guestTeam", "AwayTeam", "awayTeam") if side == "GuestTeam" else ("HomeTeam", "homeTeam")
+    aliases = ("GuestTeam", "guestTeam", "AwayTeam", "awayTeam", "guestTeamCode", "GuestTeamCode") if side == "GuestTeam" else ("HomeTeam", "homeTeam", "homeTeamCode", "HomeTeamCode")
     team = get_any(game, *aliases, default={})
     if not isinstance(team, dict):
         team = {"countryCode": team}
@@ -97,8 +95,8 @@ def roster_name(player):
     name = get_any(player, "reportingName", "ReportingName", "fullName", "FullName", "name", "Name")
     if name:
         return str(name)
-    first = get_any(player, "firstName", "FirstName", default="")
-    last = get_any(player, "lastName", "LastName", default="")
+    first = get_any(player, "givenName", "GivenName", "firstName", "FirstName", default="")
+    last = get_any(player, "familyName", "FamilyName", "lastName", "LastName", default="")
     if isinstance(first, dict):
         first = get_any(first, "default", "Default", default="")
     if isinstance(last, dict):
@@ -113,26 +111,6 @@ def build_roster(payload):
             roster[str(player_id)] = roster_name(player)
     return roster
 
-def event_player(event, roster, *keys):
-    value = get_any(event, *keys)
-    if isinstance(value, dict):
-        return roster_name(value)
-    if value is None:
-        return None
-    return roster.get(str(value), str(value))
-
-def event_kind(event):
-    raw = str(get_any(event, "type", "Type", "eventType", "EventType", "action", "Action", "typeDescKey", default="")).lower().replace("_", "-")
-    if "goal" in raw and "disallow" not in raw:
-        return "goal"
-    if "start" in raw and ("game" in raw or "match" in raw or raw == "game-start"):
-        return "start"
-    if raw in {"game-start", "match-start", "period-start"}:
-        return "start"
-    if "end" in raw or "final" in raw or "finished" in raw:
-        return "end"
-    return ""
-
 def event_id(event, index):
     return str(get_any(event, "eventId", "EventId", "id", "Id", "eventNumber", "EventNumber", default=index))
 
@@ -143,48 +121,63 @@ def event_period(event):
     value = get_any(event, "period", "Period", "periodNumber", "PeriodNumber", "periodName", "PeriodName", default="")
     return str(value)
 
-def game_score(game):
+def game_score(game, event=None):
     away = get_any(game, "guestTeam", "GuestTeam", "awayTeam", "AwayTeam", default={})
     home = get_any(game, "homeTeam", "HomeTeam", default={})
-    away_score = get_any(away, "points", "Points", "score", "Score", default=0)
-    home_score = get_any(home, "points", "Points", "score", "Score", default=0)
+    state = get_any(game, "state", "State", default={})
+    away_score = get_any(state, "guestScore", "GuestScore", default=get_any(away, "points", "Points", "score", "Score", default=0))
+    home_score = get_any(state, "homeScore", "HomeScore", default=get_any(home, "points", "Points", "score", "Score", default=0))
+    if event:
+        away_score = get_any(event, "guestScore", "GuestScore", default=away_score)
+        home_score = get_any(event, "homeScore", "HomeScore", default=home_score)
     return away_score, home_score
+
+def format_period(period):
+    period = str(period)
+    ordinals = {"1": "1st", "2": "2nd", "3": "3rd", "4": "OT"}
+    if period in ordinals:
+        return ordinals[period]
+    if period.isdigit() and int(period) > 4:
+        return f"{int(period) - 3}OT"
+    return period
 
 def event_content(event, game, rosters, kind):
     away_code, away, _ = team_info(game, "GuestTeam")
     home_code, home, _ = team_info(game, "HomeTeam")
-    away_score, home_score = game_score(game)
+    away_score, home_score = game_score(game, event if kind == "goal" else None)
     score_line = format_score_line(away, away_score, home_score, home)
 
     if kind == "start":
         return {"title": format_start_title(away, home), "description": None, "fields": [], "url": None}
     if kind == "end":
-        modifier = str(get_any(event, "periodType", "PeriodType", "gameResult", "GameResult", default=""))
-        modifier = f" ({modifier})" if modifier and modifier.upper() not in {"REG", "REGULATION", "FINAL"} else ""
+        state = get_any(game, "state", "State", default={})
+        modifier = " (SO)" if get_any(state, "shootout", "Shootout", default=False) else " (OT)" if get_any(state, "overtime", "Overtime", default=False) else ""
         away_label = f"{EMOJIS.get(away_code, ':hockey:')} {away_code} U20"
         home_label = f"{home_code} U20 {EMOJIS.get(home_code, ':hockey:')}"
         return {"title": format_final_title(away_label, away_score, home_score, home_label, modifier), "description": None, "fields": [], "url": None}
 
-    scorer = event_player(event, rosters, "scorerId", "ScorerId", "scoringPlayerId", "ScoringPlayerId", "scorer", "Scorer") or "UNKNOWN PLAYER"
-    team = team_code(get_any(event, "team", "Team", "teamCode", "TeamCode", "executedByShortTeamName", "ExecutedByShortTeamName", default=""))
+    scorer_id = get_any(event, "playerId", "PlayerId", "scorerId", "ScorerId", "scoringPlayerId", "ScoringPlayerId")
+    scorer = rosters.get(str(scorer_id), "UNKNOWN PLAYER")
+    team = team_code(get_any(event, "teamCode", "TeamCode", "team", "Team", "executedByShortTeamName", "ExecutedByShortTeamName", default=""))
     if team not in {away_code, home_code}:
         team = str(get_any(event, "scoringTeam", "ScoringTeam", default=away_code)).upper()
     strength = get_any(event, "situation", "Situation", "situationType", "SituationType", default="")
-    strength_text = f" ({strength})" if strength else ""
+    strength_text = f" ({strength})" if strength and str(strength).upper() != "EQ" else ""
     prefix = f"{EMOJIS['goal']} GOAL"
     team_label = f"{EMOJIS.get(team, ':hockey:')} {team} U20"
-    assists = []
-    for keys in (("assist1Id", "Assist1Id", "assistant1Id", "Assistant1Id", "assist1", "Assistant1"), ("assist2Id", "Assist2Id", "assistant2Id", "Assistant2Id", "assist2", "Assistant2")):
-        name = event_player(event, rosters, *keys)
-        if name:
-            assists.append(name)
-    title = format_goal_title(prefix, strength_text, team_label, event_clock(event), event_period(event), scorer, assists=assists, unassisted=not assists)
+    assist_ids = get_any(event, "assistIds", "AssistIds", default=[])
+    assists = [rosters.get(str(player_id), "UNKNOWN PLAYER") for player_id in assist_ids]
+    title = format_goal_title(prefix, strength_text, team_label, event_clock(event), format_period(event_period(event)), scorer, assists=assists, unassisted=not assists)
     return {"title": title, "description": score_line, "fields": [], "url": None}
 
-def send_or_edit(messages, key, content, webhook_url):
+def send_or_edit(messages, key, content, webhook_url, debug=False):
     stored = messages.get(key)
+    if debug:
+        status = "unchanged" if stored and stored.get("content") == content else "updated" if stored else "posted"
+        print(f"DEBUG {status.upper()} {key}\n{json.dumps(content, indent=2, ensure_ascii=False)}")
+        return status, stored.get("message_id") if stored else None
     if stored and stored.get("content") == content:
-        return
+        return "unchanged", stored.get("message_id")
     if not webhook_url:
         raise RuntimeError(f"Add the URL for webhook destination '{key.split(':')[1]}' in tournaments.json.")
 
@@ -195,51 +188,76 @@ def send_or_edit(messages, key, content, webhook_url):
         response = requests.post(webhook_url, params={"wait": "true"}, json={"embeds": [content]}, timeout=20)
     response.raise_for_status()
     result = response.json()
-    messages[key] = {"message_id": str(result.get("id", stored.get("message_id") if stored else "")), "content": content}
+    message_id = str(result.get("id", stored.get("message_id") if stored else ""))
+    messages[key] = {"message_id": message_id, "content": content}
     save_messages(messages)
+    return ("updated" if stored else "posted"), message_id
 
-def process_tournament(tournament_id, webhook_names, webhooks, messages):
+def process_tournament(tournament_id, webhook_names, webhooks, messages, debug=False):
     tournament = api_get(f"/tournaments/{tournament_id}")
     games = as_list(tournament)
     if not games and isinstance(tournament, dict):
         games = as_list(get_any(tournament, "games", "Games", "matches", "Matches", default=[]))
+    if not games and isinstance(tournament, dict):
+        games = [
+            {"gameNumber": game_number}
+            for stage in tournament.get("stages", [])
+            for game_number in stage.get("gameNumbers", [])
+        ]
 
+    totals = {"games": 0, "posted": 0, "updated": 0, "unchanged": 0}
     for game in games:
         game_number = get_any(game, "gameNumber", "GameNumber", "gameNo", "GameNo", "number", "Number", "id", "Id")
         if game_number is None:
             continue
+        totals["games"] += 1
         game_key = str(game_number)
-        game_detail = api_get(f"/games/{game_number}")
+        game_detail = api_get(f"/tournaments/{tournament_id}/games/{game_number}")
         if isinstance(game_detail, dict):
             nested_game = get_any(game_detail, "game", "Game", "data", "Data", default=game_detail)
             if isinstance(nested_game, dict):
                 game = {**game, **nested_game}
         away_code, _, _ = team_info(game, "GuestTeam")
         home_code, _, _ = team_info(game, "HomeTeam")
-        rosters = {}
-        for country_code in (away_code, home_code):
-            if country_code != "???":
-                if country_code not in ROSTER_CACHE:
-                    try:
-                        ROSTER_CACHE[country_code] = build_roster(api_get(f"/teams/{country_code}/roster"))
-                    except requests.RequestException:
-                        ROSTER_CACHE[country_code] = {}
-                rosters.update(ROSTER_CACHE[country_code])
-
-        events_payload = api_get(f"/games/{game_number}/events")
+        events_payload = api_get(f"/tournaments/{tournament_id}/games/{game_number}/events")
         events = as_list(events_payload)
-        for index, event in enumerate(events):
-            kind = event_kind(event)
-            if kind not in {"start", "goal", "end"}:
-                continue
+        goals = [event for event in events if str(get_any(event, "type", "Type", default="")).lower() == "goal"]
+        rosters = {}
+        for country_code in ((away_code, home_code) if goals else ()):
+            if country_code != "???":
+                roster_key = (tournament_id, country_code)
+                if roster_key not in ROSTER_CACHE:
+                    try:
+                        ROSTER_CACHE[roster_key] = build_roster(api_get(f"/tournaments/{tournament_id}/teams/{country_code}/roster"))
+                    except requests.RequestException as error:
+                        ROSTER_CACHE[roster_key] = {}
+                        print(f"Roster request for {country_code} in tournament {tournament_id} failed: {error}")
+                rosters.update(ROSTER_CACHE[roster_key])
+
+        game_state = str(get_any(get_any(game, "state", "State", default={}), "status", "Status", default="")).lower()
+        posts = []
+        if game_state in {"inplay", "live", "ongoing", "started"}:
+            posts.append(("start", {}, "start"))
+        posts.extend((event_id(event, index), event, "goal") for index, event in enumerate(events) if str(get_any(event, "type", "Type", default="")).lower() == "goal")
+        if game_state in {"completed", "final", "finished"}:
+            posts.append(("end", {}, "end"))
+
+        for post_id, event, kind in posts:
             content = event_content(event, game, rosters, kind)
             for webhook_name in webhook_names:
                 if webhook_name not in webhooks:
                     raise ValueError(f"Webhook '{webhook_name}' is missing from tournaments.json.")
-                key = f"{tournament_id}:{webhook_name}:{game_key}:{event_id(event, index)}"
-                send_or_edit(messages, key, content, webhooks[webhook_name])
+                key = f"{tournament_id}:{webhook_name}:{game_key}:{post_id}"
+                status, message_id = send_or_edit(messages, key, content, webhooks[webhook_name], debug)
+                totals[status] += 1
+                if status != "unchanged" and not debug:
+                    print(f"{status.upper()} {key} message {message_id}: {content['title']}")
+    return totals
 
 def main():
+    parser = argparse.ArgumentParser(description="Post IIHF game events to configured Discord webhooks.")
+    parser.add_argument("--debug", action="store_true", help="print formatted events without posting or changing message state")
+    args = parser.parse_args()
     config = load_json(TOURNAMENTS_FILE, {})
     tournaments = config.get("tournaments", [])
     webhooks = config.get("webhooks", {})
@@ -247,18 +265,18 @@ def main():
         for webhook_name in tournament.get("webhooks", []):
             if webhook_name not in webhooks:
                 raise ValueError(f"Webhook '{webhook_name}' is missing from tournaments.json.")
-            if not webhooks[webhook_name]:
+            if not args.debug and not webhooks[webhook_name]:
                 raise ValueError(f"Add the URL for webhook '{webhook_name}' in tournaments.json.")
     messages = load_json(MESSAGES_FILE, {})
-    while True:
-        for tournament in tournaments:
-            tournament_id = tournament["id"]
-            webhook_names = tournament.get("webhooks", [])
-            try:
-                process_tournament(tournament_id, webhook_names, webhooks, messages)
-            except requests.RequestException as error:
-                print(f"Tournament {tournament_id} request failed: {error}")
-        time.sleep(POLL_SECONDS)
+    for tournament in tournaments:
+        tournament_id = tournament["id"]
+        webhook_names = tournament.get("webhooks", [])
+        print(f"Checking IIHF tournament {tournament_id}...")
+        try:
+            totals = process_tournament(tournament_id, webhook_names, webhooks, messages, args.debug)
+            print(f"Tournament {tournament_id}: checked {totals['games']} games; {totals['posted']} posted, {totals['updated']} updated, {totals['unchanged']} unchanged.")
+        except requests.RequestException as error:
+            print(f"Tournament {tournament_id} request failed: {error}")
 
 
 if __name__ == "__main__":
