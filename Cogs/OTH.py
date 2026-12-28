@@ -213,11 +213,10 @@ class OTH(WesCog):
                         if matchup["match_type"] == "bye":
                             description = f"{manager_name} has a bye this round."
                         else:
-                            current_year, current_week = get_week_vars()
+                            _, current_week = get_week_vars()
                             include_previous_week = (
                                 active_round["second_week"] is not None
-                                and current_year == year
-                                and current_week == active_round["second_week"]
+                                and int(current_week) >= int(active_round["second_week"])
                             )
                             cursor.execute(
                                 """
