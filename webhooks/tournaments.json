@@ -1,7 +1,4 @@
 {
-  "webhooks": {
-    "oth_tech": "https://discord.com/api/webhooks/1577387763903365170/1ijQU127pvQNKuVgKXla16p54X4tulGiXbnLHFCA8BRXDj15VBXY06qr5Nw44SJCfPjR"
-  },
   "tournaments": [
     {
       "id": 781,

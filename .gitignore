@@ -8,6 +8,7 @@ wes.venv
 # Personal info
 config.json
 service_client_secret*.json
+webhooks/webhooks.json
 
 # Bot data files
 data/messages.json

@@ -246,7 +246,7 @@ class Scoreboard(WesCog):
             title += " :movie_camera:"
 
         # There is a "video" embed object, ie content["video"]["url"], but it doesn't seem to work right now. IIRC bots are prevented from posting videos
-        content = {"title": title, "description": desc, "fields": fields, "url": link}
+        content = generate_embed(title, link, desc, fields)
         embed_dict = {"message_ids": [], "content": content}
 
         # Bail if this message has already been sent and hasn't changed.

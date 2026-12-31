@@ -1,1 +1,914 @@
-{}
+{
+  "781:oth_tech:1:1934281": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 01:45 1st: Vit ZAHEJSKY assists: Matous KUCHARCIK",
+      "description": ":flag_no: NOR U20 **0 - 1** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934286": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_no: NOR U20 02:40 1st: Tinus Luc KOBLAR unassisted",
+      "description": ":flag_no: NOR U20 **1 - 1** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934300": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_cz: CZE U20 05:31 1st: Adam BENAK assists: Vladimir DRAVECKY, Petr TOMEK",
+      "description": ":flag_no: NOR U20 **1 - 2** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934327": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 14:17 1st: Jakub VANECEK assists: Dominik RIPA",
+      "description": ":flag_no: NOR U20 **1 - 3** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934380": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP2):flag_cz: CZE U20 26:26 2nd: Tomas POLETIN assists: Vit ZAHEJSKY, Vojtech CIHAR",
+      "description": ":flag_no: NOR U20 **1 - 4** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934404": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_no: NOR U20 34:31 2nd: Tor Elis HANSSON assists: Alexander KIONIG, Romeo SORENSEN",
+      "description": ":flag_no: NOR U20 **2 - 4** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934427": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 40:49 3rd: Adam NOVOTNY assists: Vladimir DRAVECKY",
+      "description": ":flag_no: NOR U20 **2 - 5** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934450": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 46:18 3rd: Vaclav NESTRASIL assists: Tomas POLETIN, Vojtech CIHAR",
+      "description": ":flag_no: NOR U20 **2 - 6** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934458": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_cz: CZE U20 47:59 3rd: Lukas KACHLIR assists: Vit ZAHEJSKY, Vojtech CIHAR",
+      "description": ":flag_no: NOR U20 **2 - 7** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934480": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_no: NOR U20 52:03 3rd: Mikkel ERIKSEN assists: Niklas AARAM-OLSEN, Fredrik LUNDE",
+      "description": ":flag_no: NOR U20 **3 - 7** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:1934489": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (SH1):flag_cz: CZE U20 53:38 3rd: Vojtech CIHAR unassisted",
+      "description": ":flag_no: NOR U20 **3 - 8** :flag_cz: CZE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:1:end": {
+    "content": {
+      "title": "Final: :flag_no: NOR U20 3 - 8 CZE U20 :flag_cz:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934538": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_fi: FIN U20 08:20 1st: Oliver SUVANTO assists: Matias VANHANEN, Oscar HEMMING",
+      "description": ":flag_fi: FIN U20 **1 - 0** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934567": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 19:34 1st: Matias VANHANEN assists: Oscar HEMMING, Oliver SUVANTO",
+      "description": ":flag_fi: FIN U20 **2 - 0** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934574": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_fi: FIN U20 22:05 2nd: Oliver SUVANTO assists: Max WESTERGARD, Oscar HEMMING",
+      "description": ":flag_fi: FIN U20 **3 - 0** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934626": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 41:31 3rd: Liam PETTERSSON assists: Bosse MEIJER",
+      "description": ":flag_fi: FIN U20 **3 - 1** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934635": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 42:31 3rd: Oliwer SJOSTROM assists: Theo STOCKSELIUS",
+      "description": ":flag_fi: FIN U20 **3 - 2** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934680": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_fi: FIN U20 53:54 3rd: Oliver SUVANTO assists: Oscar HEMMING, Matias VANHANEN",
+      "description": ":flag_fi: FIN U20 **4 - 2** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:1934684": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 55:49 3rd: Oscar HEMMING assists: Matias VANHANEN, Julius SAARI",
+      "description": ":flag_fi: FIN U20 **5 - 2** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:2:end": {
+    "content": {
+      "title": "Final: :flag_fi: FIN U20 5 - 2 SWE U20 :flag_se:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934709": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 01:13 1st: Braeden COOTES assists: Landon DUPONT",
+      "description": ":flag_ch: SUI U20 **0 - 1** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934716": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 03:30 1st: Caleb DESNOYERS assists: Daxon RUDOLPH, Cameron REID",
+      "description": ":flag_ch: SUI U20 **0 - 2** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934747": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 13:19 1st: Landon DUPONT assists: Carson CARELS, Cole RESCHNY",
+      "description": ":flag_ch: SUI U20 **0 - 3** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934768": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ch: SUI U20 19:43 1st: Anton BESANIDIS unassisted",
+      "description": ":flag_ch: SUI U20 **1 - 3** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934783": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ch: SUI U20 21:52 2nd: Jonah NEUENSCHWANDER assists: Nik LEHMANN, Lars STEINER",
+      "description": ":flag_ch: SUI U20 **2 - 3** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934813": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 30:23 2nd: Maddox DAGENAIS assists: Ryan LIN, Keaton VERHOEFF",
+      "description": ":flag_ch: SUI U20 **2 - 4** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934827": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ca: CAN U20 32:38 2nd: Caleb MALHOTRA assists: Mathis PRESTON, Caleb DESNOYERS",
+      "description": ":flag_ch: SUI U20 **2 - 5** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934865": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ch: SUI U20 48:11 3rd: Maxime SAUTHIER assists: Florian SCHENK, Nik LEHMANN",
+      "description": ":flag_ch: SUI U20 **3 - 5** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934870": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 49:08 3rd: Braeden COOTES unassisted",
+      "description": ":flag_ch: SUI U20 **3 - 6** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:1934887": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 53:54 3rd: Braeden COOTES assists: Caleb MALHOTRA, Daxon RUDOLPH",
+      "description": ":flag_ch: SUI U20 **3 - 7** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:3:end": {
+    "content": {
+      "title": "Final: :flag_ch: SUI U20 3 - 7 CAN U20 :flag_ca:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1934940": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_us: USA U20 08:54 1st: Cole MCKINNEY assists: Sammy NELSON, Tommy BLEYL",
+      "description": ":flag_de: GER U20 **0 - 1** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1934967": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 15:34 1st: Ethan WYTTENBACH assists: Tommy BLEYL",
+      "description": ":flag_de: GER U20 **0 - 2** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935057": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_de: GER U20 34:28 2nd: David LEWANDOWSKI assists: Carlos HANDEL, Niclas HEMPEL",
+      "description": ":flag_de: GER U20 **1 - 2** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935069": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_us: USA U20 37:24 2nd: Ethan WYTTENBACH assists: Carter SANDERSON, Chase REID",
+      "description": ":flag_de: GER U20 **1 - 3** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935117": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (SH1):flag_us: USA U20 47:32 3rd: Chase REID assists: Jacob KVASNICKA, Sammy NELSON",
+      "description": ":flag_de: GER U20 **1 - 4** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935127": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_de: GER U20 49:31 3rd: Elias SCHNEIDER assists: David LEWANDOWSKI, Moritz WARNECKE",
+      "description": ":flag_de: GER U20 **2 - 4** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935138": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 52:02 3rd: Sean BARNHILL assists: Mikey BERCHILD, Ethan WYTTENBACH",
+      "description": ":flag_de: GER U20 **2 - 5** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935149": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_de: GER U20 53:20 3rd: Elias SCHNEIDER assists: Carlos HANDEL, Dustin WILLHOFT",
+      "description": ":flag_de: GER U20 **3 - 5** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:1935160": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_us: USA U20 54:30 3rd: Wyatt CULLEN assists: Mikey BERCHILD, Ethan WYTTENBACH",
+      "description": ":flag_de: GER U20 **3 - 6** :flag_us: USA U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:4:end": {
+    "content": {
+      "title": "Final: :flag_de: GER U20 3 - 6 USA U20 :flag_us:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:1935233": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 14:48 1st: Jakub LEV assists: Adam BENAK, Adam NOVOTNY",
+      "description": ":flag_cz: CZE U20 **1 - 0** :flag_lv: LAT U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:1935270": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 28:04 2nd: Vit MACEK assists: Vit ZAHEJSKY, Matous KUCHARCIK",
+      "description": ":flag_cz: CZE U20 **2 - 0** :flag_lv: LAT U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:1935345": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 49:57 3rd: Petr TOMEK assists: Vit ZAHEJSKY, Matous KUCHARCIK",
+      "description": ":flag_cz: CZE U20 **3 - 0** :flag_lv: LAT U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:1935380": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1,EA):flag_lv: LAT U20 57:20 3rd: Ricards LISOVSKIS assists: Daniels REIDZANS, Martins KLAUCANS",
+      "description": ":flag_cz: CZE U20 **3 - 1** :flag_lv: LAT U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:1935391": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (EQ,ENG):flag_cz: CZE U20 59:48 3rd: Vaclav NESTRASIL assists: Vojtech CIHAR",
+      "description": ":flag_cz: CZE U20 **4 - 1** :flag_lv: LAT U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:5:end": {
+    "content": {
+      "title": "Final: :flag_cz: CZE U20 4 - 1 LAT U20 :flag_lv:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935408": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 04:19 1st: Bosse MEIJER assists: Sascha BOUMEDIENNE, Casper JUUSTOVAARA",
+      "description": ":flag_se: SWE U20 **1 - 0** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935415": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_se: SWE U20 06:31 1st: Eddie GENBORG assists: Sascha BOUMEDIENNE, Viktor KLINGSELL",
+      "description": ":flag_se: SWE U20 **2 - 0** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935440": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_sk: SVK U20 16:20 1st: Ivan BERCIK unassisted",
+      "description": ":flag_se: SWE U20 **2 - 1** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935467": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 22:50 2nd: Eddie GENBORG assists: Eric NILSON, Sascha BOUMEDIENNE",
+      "description": ":flag_se: SWE U20 **3 - 1** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935525": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_sk: SVK U20 39:25 2nd: Adam NEMEC assists: Tomas CHRENKO, Luka RADIVOJEVIC",
+      "description": ":flag_se: SWE U20 **3 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935569": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 49:48 3rd: Eddie GENBORG assists: Theo STOCKSELIUS",
+      "description": ":flag_se: SWE U20 **4 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:1935579": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 52:14 3rd: Sascha BOUMEDIENNE assists: Eric NILSON",
+      "description": ":flag_se: SWE U20 **5 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:6:end": {
+    "content": {
+      "title": "Final: :flag_se: SWE U20 5 - 2 SVK U20 :flag_sk:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:1935675": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ch: SUI U20 26:01 2nd: Nik LEHMANN assists: Dennis VAN GESSEL, Noah FRANZINA",
+      "description": ":flag_no: NOR U20 **0 - 1** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:1935715": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_no: NOR U20 39:03 2nd: Tor Elis HANSSON assists: Tinus Luc KOBLAR, Linus LOOB TRYGG",
+      "description": ":flag_no: NOR U20 **1 - 1** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:1935736": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_no: NOR U20 43:22 3rd: Tor Elis HANSSON assists: Niklas AARAM-OLSEN, Mikkel ERIKSEN",
+      "description": ":flag_no: NOR U20 **2 - 1** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:1935765": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ch: SUI U20 50:39 3rd: Maxime SAUTHIER assists: Cyrill HENRY, Elia PEDROTTI",
+      "description": ":flag_no: NOR U20 **2 - 2** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:1935802": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ch: SUI U20 64:47 OT: Marc BISSIG unassisted",
+      "description": ":flag_no: NOR U20 **2 - 3** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:7:end": {
+    "content": {
+      "title": "Final (OT): :flag_no: NOR U20 2 - 3 SUI U20 :flag_ch:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935819": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 03:11 1st: Veeti RUOTSALAINEN assists: Oliver SUVANTO, Matias VANHANEN",
+      "description": ":flag_fi: FIN U20 **1 - 0** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935825": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_de: GER U20 05:40 1st: Dustin WILLHOFT assists: Carlos HANDEL",
+      "description": ":flag_fi: FIN U20 **1 - 1** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935839": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 10:13 1st: Oscar HEMMING assists: Lasse BOELIUS, Matias VANHANEN",
+      "description": ":flag_fi: FIN U20 **2 - 1** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935888": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_fi: FIN U20 26:20 2nd: Oscar HEMMING assists: Max WESTERGARD, Matias VANHANEN",
+      "description": ":flag_fi: FIN U20 **3 - 1** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935909": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 32:32 2nd: Anttoni URONEN assists: Rasmus KAMARAINEN",
+      "description": ":flag_fi: FIN U20 **4 - 1** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935925": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_de: GER U20 37:08 2nd: Tobias KRESTAN unassisted",
+      "description": ":flag_fi: FIN U20 **4 - 2** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:1935963": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 47:23 3rd: Anttoni URONEN assists: Lasse BOELIUS, Rasmus KAMARAINEN",
+      "description": ":flag_fi: FIN U20 **5 - 2** :flag_de: GER U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:8:end": {
+    "content": {
+      "title": "Final: :flag_fi: FIN U20 5 - 2 GER U20 :flag_de:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936013": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_sk: SVK U20 01:56 1st: Timothy KAZDA assists: Tobias TOMIK, Adam GOLJER",
+      "description": ":flag_us: USA U20 **0 - 1** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936042": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 09:31 1st: Carter SANDERSON assists: Sean BARNHILL, Mason WEST",
+      "description": ":flag_us: USA U20 **1 - 1** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936076": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_sk: SVK U20 20:38 2nd: Tomas CHRENKO unassisted",
+      "description": ":flag_us: USA U20 **1 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936124": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 38:00 2nd: Mikey BERCHILD assists: Ethan WYTTENBACH",
+      "description": ":flag_us: USA U20 **2 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936136": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 39:37 2nd: Tommy BLEYL assists: Chase REID, Ethan WYTTENBACH",
+      "description": ":flag_us: USA U20 **3 - 2** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936190": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_sk: SVK U20 56:01 3rd: Adam GOLJER unassisted",
+      "description": ":flag_us: USA U20 **3 - 3** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:1936201": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_us: USA U20 58:40 3rd: Wyatt CULLEN assists: Chase REID, Ethan WYTTENBACH",
+      "description": ":flag_us: USA U20 **4 - 3** :flag_sk: SVK U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:9:end": {
+    "content": {
+      "title": "Final: :flag_us: USA U20 4 - 3 SVK U20 :flag_sk:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936248": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 11:23 1st: Beckett HAMILTON assists: Tynan LAWRENCE, Landon DUPONT",
+      "description": ":flag_lv: LAT U20 **0 - 1** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936290": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 23:26 2nd: Keaton VERHOEFF assists: Beckett HAMILTON, Maddox SCHULTZ",
+      "description": ":flag_lv: LAT U20 **0 - 2** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936295": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 24:03 2nd: Maddox SCHULTZ assists: Tynan LAWRENCE, Beckett HAMILTON",
+      "description": ":flag_lv: LAT U20 **0 - 3** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936318": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_lv: LAT U20 30:25 2nd: Daniels REIDZANS assists: Martins KLAUCANS",
+      "description": ":flag_lv: LAT U20 **1 - 3** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936345": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ca: CAN U20 34:35 2nd: Jack NESBITT assists: Caleb MALHOTRA",
+      "description": ":flag_lv: LAT U20 **1 - 4** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936348": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 35:23 2nd: Maddox SCHULTZ assists: Beckett HAMILTON, Tynan LAWRENCE",
+      "description": ":flag_lv: LAT U20 **1 - 5** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936369": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 42:31 3rd: Beckett HAMILTON assists: Tynan LAWRENCE",
+      "description": ":flag_lv: LAT U20 **1 - 6** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936423": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 54:47 3rd: Maddox SCHULTZ assists: Beckett HAMILTON, Tynan LAWRENCE",
+      "description": ":flag_lv: LAT U20 **1 - 7** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:1936424": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 56:07 3rd: Caleb DESNOYERS assists: Brady MARTIN, Landon DUPONT",
+      "description": ":flag_lv: LAT U20 **1 - 8** :flag_ca: CAN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:10:end": {
+    "content": {
+      "title": "Final: :flag_lv: LAT U20 1 - 8 CAN U20 :flag_ca:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:1936491": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_cz: CZE U20 11:15 1st: Vaclav NESTRASIL assists: Adam BENAK, Radim MRTKA",
+      "description": ":flag_cz: CZE U20 **1 - 0** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:1936544": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 32:27 2nd: Vit ZAHEJSKY unassisted",
+      "description": ":flag_cz: CZE U20 **2 - 0** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:1936615": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_cz: CZE U20 51:18 3rd: Vaclav NESTRASIL unassisted",
+      "description": ":flag_cz: CZE U20 **3 - 0** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:1936634": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (EQ,ENG):flag_cz: CZE U20 55:05 3rd: Vojtech CIHAR assists: Vaclav NESTRASIL",
+      "description": ":flag_cz: CZE U20 **4 - 0** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:1936640": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ch: SUI U20 59:22 3rd: Guus VAN DER KAAIJ unassisted",
+      "description": ":flag_cz: CZE U20 **4 - 1** :flag_ch: SUI U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:11:end": {
+    "content": {
+      "title": "Final: :flag_cz: CZE U20 4 - 1 SUI U20 :flag_ch:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:12:1936696": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_fi: FIN U20 12:00 1st: Jere SOMERVUORI assists: Jesse PARSSINEN, Samu ALALAURI",
+      "description": ":flag_us: USA U20 **0 - 1** :flag_fi: FIN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:12:1936726": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 18:36 1st: Sammy NELSON assists: Cullen POTTER",
+      "description": ":flag_us: USA U20 **1 - 1** :flag_fi: FIN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:12:1936905": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_us: USA U20 63:32 OT: Jacob KVASNICKA assists: Wyatt CULLEN",
+      "description": ":flag_us: USA U20 **2 - 1** :flag_fi: FIN U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:12:end": {
+    "content": {
+      "title": "Final (OT): :flag_us: USA U20 2 - 1 FIN U20 :flag_fi:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1936906": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ca: CAN U20 12:05 1st: Braeden COOTES assists: Tynan LAWRENCE, Cole RESCHNY",
+      "description": ":flag_ca: CAN U20 **1 - 0** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1936935": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 18:15 1st: Caleb DESNOYERS assists: Cole RESCHNY, Keaton VERHOEFF",
+      "description": ":flag_ca: CAN U20 **2 - 0** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1936963": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ca: CAN U20 25:30 2nd: Cole RESCHNY assists: Braeden COOTES, Landon DUPONT",
+      "description": ":flag_ca: CAN U20 **3 - 0** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1936978": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 27:36 2nd: Beckett HAMILTON assists: Daxon RUDOLPH",
+      "description": ":flag_ca: CAN U20 **4 - 0** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1936999": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_no: NOR U20 32:42 2nd: Romeo SORENSEN assists: Niklas AARAM-OLSEN, Tinus Luc KOBLAR",
+      "description": ":flag_ca: CAN U20 **4 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1937016": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 37:31 2nd: Brady MARTIN assists: Cole RESCHNY, Caleb DESNOYERS",
+      "description": ":flag_ca: CAN U20 **5 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1937040": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_ca: CAN U20 46:10 3rd: Dima ZHILKIN assists: Caleb MALHOTRA, Braeden COOTES",
+      "description": ":flag_ca: CAN U20 **6 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:1937082": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL (PP1):flag_ca: CAN U20 57:05 3rd: Caleb MALHOTRA unassisted",
+      "description": ":flag_ca: CAN U20 **7 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:13:end": {
+    "content": {
+      "title": "Final: :flag_ca: CAN U20 7 - 1 NOR U20 :flag_no:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:14:1937102": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 00:45 1st: Eric NILSON assists: Theo STOCKSELIUS, Eddie GENBORG",
+      "description": ":flag_de: GER U20 **0 - 1** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:14:1937181": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_se: SWE U20 27:36 2nd: Theo STOCKSELIUS assists: Eric NILSON, Eddie GENBORG",
+      "description": ":flag_de: GER U20 **0 - 2** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:14:1937218": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_de: GER U20 38:06 2nd: David LEWANDOWSKI assists: Carlos HANDEL, Elias SCHNEIDER",
+      "description": ":flag_de: GER U20 **1 - 2** :flag_se: SWE U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:14:end": {
+    "content": {
+      "title": "Final: :flag_de: GER U20 1 - 2 SWE U20 :flag_se:",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:15:start": {
+    "content": {
+      "title": ":flag_lv: LAT U20 at :flag_no: NOR U20 Starting.",
+      "description": null,
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:15:1937334": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_lv: LAT U20 13:20 1st: Karlis TAMENIEKS assists: Andrejs LOSANS",
+      "description": ":flag_lv: LAT U20 **1 - 0** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:15:1937356": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_no: NOR U20 20:51 2nd: Niklas AARAM-OLSEN assists: Tinus Luc KOBLAR, Fredrik LUNDE",
+      "description": ":flag_lv: LAT U20 **1 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  },
+  "781:oth_tech:15:1937387": {
+    "content": {
+      "title": "<a:goalsiren:1354137595424014470> GOAL:flag_lv: LAT U20 29:15 2nd: Daniels SERKINS assists: Roberts NAUDINS, Rudolfs BERZKALNS",
+      "description": ":flag_lv: LAT U20 **2 - 1** :flag_no: NOR U20",
+      "fields": [],
+      "url": null
+    }
+  }
+}

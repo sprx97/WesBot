@@ -1,0 +1,5 @@
+# Run the inactive checker once a week. Only runs October through March.
+0 1 * 10,11,12,1,2,3 6 jeremy /home/jeremy/DiscordBot/wes.venv/bin/python3 /home/jeremy/DiscordBot/webhooks/inactives.py >> /home/jeremy/DiscordBot/webhooks/webhooks.log 2>&1
+
+# Run the trades checker every 30 minutes from September through March.
+*/30 * * 9,10,11,12,1,2,3 * jeremy /home/jeremy/DiscordBot/wes.venv/bin/python3 /home/jeremy/DiscordBot/webhooks/trades.py >> /home/jeremy/DiscordBot/webhooks/webhooks.log 2>&1

@@ -23,6 +23,7 @@ REQUIREMENT = re.compile(r"^([A-Za-z0-9_.-]+)(.*)$")
 def source_files():
     yield from ROOT.glob("*.py")
     yield from (ROOT / "Cogs").rglob("*.py")
+    yield from (ROOT / "webhooks").rglob("*.py")
 
 
 def imported_modules(path):
